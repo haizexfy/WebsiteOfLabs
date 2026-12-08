@@ -1,0 +1,26 @@
+@page "/"
+@{
+    ViewData["Title"] = "Home";
+}
+<section class="home-page">
+    <h1>My Laboratory Works</h1>
+    <p class="home-intro">Welcome to my laboratory works website. Here you can find the tasks, application code, and practical results of my laboratory assignments.</p>
+    <div class="lab-card">
+        <div>
+            <h2>Laboratory Work 1</h2>
+            <p>Working with a SQLite database and exporting table data to Word and Excel.</p>
+        </div>
+        <a class="lab-link" asp-page="/Index">Open laboratory work</a>
+    </div>
+</section>
+<style>
+    .home-page { width: 100%; max-width: 900px; margin: 50px auto; color: #bdb7af; }
+    .home-page h1 { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #3d4245; font-family: 'Cascadia Code', sans-serif; }
+    .home-intro { max-width: 720px; line-height: 1.8; margin-bottom: 35px; }
+    .lab-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px; background: #191c1c; border: 1px solid #596363; border-radius: 8px; }
+    .lab-card h2 { margin: 0 0 10px; font-size: 19px; }
+    .lab-card p { margin: 0; line-height: 1.6; }
+    .lab-link { flex-shrink: 0; padding: 10px 14px; color: #bdb7af; text-decoration: none; background: #273030; border: 1px solid #596363; border-radius: 5px; }
+    .lab-link:hover { color: #fff; background: #3b4848; }
+    @@media (max-width: 650px) { .lab-card { align-items: flex-start; flex-direction: column; } }
+</style>
