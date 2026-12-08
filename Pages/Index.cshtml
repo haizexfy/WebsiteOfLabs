@@ -1,0 +1,243 @@
+﻿@page
+@model WebsiteOfLabs.Pages.IndexModel
+
+<div class="page-container">
+
+  <h2>Products</h2>
+
+  <table class="products-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @foreach (var product in Model.Products)
+      {
+        <tr>
+          <td>@product.Id</td>
+          <td>@product.Name</td>
+          <td>@product.Quantity</td>
+          <td>@product.Price</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="export-buttons">
+
+    <form method="post" asp-page-handler="ExportWord">
+      <button type="submit">Export to Word</button>
+    </form>
+
+    <form method="post" asp-page-handler="ExportExcel">
+      <button type="submit">Export to Excel</button>
+    </form>
+
+  </div>
+
+  <section class="lab-section">
+
+    <h2>Application code</h2>
+
+
+    <div class="code-viewer">
+
+      <input type="radio" name="file" id="file1" checked>
+      <label for="file1">Program.cs</label>
+
+      <input type="radio" name="file" id="file2">
+      <label for="file2">Product.cs</label>
+
+      <input type="radio" name="file" id="file3">
+      <label for="file3">Repository.cs</label>
+
+      <div class="code-content content1">
+        <pre><code>using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Hello!");
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-content content2">
+        <pre><code>public class Product
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+}</code></pre>
+      </div>
+
+      <div class="code-content content3">
+        <pre><code>public class ProductRepository
+{
+    public void Add(Product product)
+    {
+        // Add product to database
+    }
+}</code></pre>
+      </div>
+
+    </div>
+
+  </section>
+</div>
+
+<style>
+  body {
+    background-color: #1f2122;
+    color: #bdb7af;
+    font-family: 'Cascadia Code', sans-serif;
+  }
+
+  h2 {
+    color: #bdb7af;
+    font-family: 'Cascadia Code', serif;
+    border-bottom: 1px solid #3d4245;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  p {
+    color: #bdb7af;
+  }
+
+  button {
+    background-color: #273030;
+    color: #bdb7af;
+    font-family: 'Cascadia Code', sans-serif;
+    margin-bottom: 20px;
+  }
+
+  .products-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: auto auto;
+  }
+
+    .products-table th,
+    .products-table td {
+      border: 1px solid #596363;
+      padding: 22px, 22px;
+    }
+
+    .products-table tr:hover {
+      background-color: #3b4848;
+    }
+
+    .products-table td:nth-child(1) {
+      text-align: center;
+    }
+
+    .products-table th:nth-child(1) {
+      text-align: center;
+    }
+
+  .export-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+    .export-buttons button {
+      padding: 10px 18px;
+      border: 1px solid #596363;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+      .export-buttons button:hover {
+        background-color: #3b4848;
+      }
+
+  .page-container {
+    width: fit-content;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  pre {
+    background-color: #191c1c;
+    color: #bdb7af;
+    font-family: 'Cascadia Code', monospace;
+    font-size: 14px;
+    border: 1px solid #596363;
+    overflow-x: auto;
+  }
+
+  code {
+    font-family: inherit;
+  }
+
+
+  .code-viewer {
+    background-color: #191c1c;
+    border: 1px solid #596363;
+    overflow: hidden;
+  }
+
+    /* Hide the actual radio buttons */
+    .code-viewer input {
+      display: none;
+    }
+
+    /* Tab appearance */
+    .code-viewer label {
+      display: inline-block;
+      padding: 7px 7px;
+      cursor: pointer;
+      color: #bdb7af;
+      background-color: #273030;
+      border-radius: 5px 5px 0 0;
+    }
+
+  .code-viewer {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+    .code-viewer label {
+      margin: 0;
+      border-radius: 0;
+    }
+
+    .code-viewer .code-content {
+      flex-basis: 100%;
+    }
+
+    /* Selected tab */
+    .code-viewer input:checked + label {
+      background-color: #191c1c;
+      border-bottom: 1px solid #bdb7af;
+    }
+
+  /* Hide all code blocks initially */
+  .code-content {
+    display: none;
+  }
+
+  /* Show the selected code block */
+  #file1:checked ~ .content1,
+  #file2:checked ~ .content2,
+  #file3:checked ~ .content3 {
+    display: block;
+  }
+
+  .code-content pre {
+    padding: 20px;
+    margin: 0;
+    overflow-x: auto;
+    color: #bdb7af;
+    font-family: 'Cascadia Code', monospace;
+  }
+
+</style>
+
