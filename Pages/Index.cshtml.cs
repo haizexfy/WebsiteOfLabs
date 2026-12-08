@@ -12,17 +12,56 @@ namespace WebsiteOfLabs.Pages;
 public class IndexModel : PageModel
 {
    private readonly ProductRepository _repository;
+   private readonly IWebHostEnvironment _environment;
 
    public List<Product> Products { get; set; } = new();
 
-   public IndexModel(ProductRepository repository)
+   [BindProperty]
+   public Product NewProduct { get; set; } = new();
+
+   public string IndexPageSource { get; private set; } = "";
+   public string IndexPageModelSource { get; private set; } = "";
+   public string ProductRepositorySource { get; private set; } = "";
+
+   public IndexModel(ProductRepository repository, IWebHostEnvironment environment)
    {
       _repository = repository;
+      _environment = environment;
    }
 
    public void OnGet()
    {
+      LoadPageData();
+   }
+
+   public IActionResult OnPostAddProduct()
+   {
+      if (!ModelState.IsValid)
+      {
+         LoadPageData();
+         return Page();
+      }
+
+      _repository.Add(NewProduct);
+      return RedirectToPage();
+   }
+
+   private void LoadPageData()
+   {
       Products = _repository.GetAllProducts();
+      IndexPageSource = ReadSourceFile("Pages", "Index.cshtml");
+      IndexPageModelSource = ReadSourceFile("Pages", "Index.cshtml.cs");
+      ProductRepositorySource = ReadSourceFile("Data", "ProductRepository.cs");
+   }
+
+   private string ReadSourceFile(params string[] pathParts)
+   {
+      string relativePath = Path.Combine(pathParts);
+      string fullPath = Path.Combine(_environment.ContentRootPath, relativePath);
+
+      return System.IO.File.Exists(fullPath)
+         ? System.IO.File.ReadAllText(fullPath)
+         : $"Source file not found: {relativePath}";
    }
 
    public IActionResult OnPostExportExcel()
