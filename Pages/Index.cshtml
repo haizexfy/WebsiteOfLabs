@@ -1,10 +1,29 @@
-@page
+@page "/Lab"
 @model WebsiteOfLabs.Pages.IndexModel
 
 <div class="page-container">
     <h2>Products</h2>
 
     <div class="export-toolbar">
+        <details class="add-product">
+            <summary class="icon-button" aria-label="Add product" title="Add product">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <form method="post" asp-page-handler="AddProduct" class="add-product-form">
+                <h3>Add a product</h3>
+                <label asp-for="NewProduct.Name">Name</label>
+                <input asp-for="NewProduct.Name" placeholder="Product name" />
+                <span asp-validation-for="NewProduct.Name" class="validation-message"></span>
+                <label asp-for="NewProduct.Quantity">Quantity</label>
+                <input asp-for="NewProduct.Quantity" type="number" min="0" />
+                <span asp-validation-for="NewProduct.Quantity" class="validation-message"></span>
+                <label asp-for="NewProduct.Price">Price</label>
+                <input asp-for="NewProduct.Price" type="number" min="0" step="0.01" />
+                <span asp-validation-for="NewProduct.Price" class="validation-message"></span>
+                <button type="submit" class="save-product-button">Add product</button>
+            </form>
+        </details>
+
         <form method="post" asp-page-handler="ExportWord">
             <button class="icon-button" type="submit" aria-label="Export to Word" title="Export to Word">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -13,7 +32,6 @@
                 </svg>
             </button>
         </form>
-
         <form method="post" asp-page-handler="ExportExcel">
             <button class="icon-button" type="submit" aria-label="Export to Excel" title="Export to Excel">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -25,22 +43,12 @@
     </div>
 
     <table class="products-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Quantity</th>
-                <th>Price</th>
-            </tr>
-        </thead>
+        <thead><tr><th>ID</th><th>Name</th><th>Quantity</th><th>Price</th></tr></thead>
         <tbody>
             @foreach (var product in Model.Products)
             {
                 <tr>
-                    <td>@product.Id</td>
-                    <td>@product.Name</td>
-                    <td>@product.Quantity</td>
-                    <td>@product.Price</td>
+                    <td>@product.Id</td><td>@product.Name</td><td>@product.Quantity</td><td>@product.Price</td>
                 </tr>
             }
         </tbody>
@@ -48,239 +56,54 @@
 
     <section class="lab-section">
         <h2>Application code</h2>
-
         <div class="code-viewer">
-            <input type="radio" name="file" id="file1" checked>
-            <label for="file1">Program.cs</label>
+            <input type="radio" name="source-file" id="file1" checked>
+            <label for="file1">Index.cshtml.cs</label>
+            <input type="radio" name="source-file" id="file2">
+            <label for="file2">Index.cshtml</label>
+            <input type="radio" name="source-file" id="file3">
+            <label for="file3">ProductRepository.cs</label>
 
-            <input type="radio" name="file" id="file2">
-            <label for="file2">Product.cs</label>
-
-            <input type="radio" name="file" id="file3">
-            <label for="file3">Repository.cs</label>
-
-            <div class="code-content content1">
-                <pre><code>using System;
-
-class Program
-{
-    static void Main()
-    {
-        Console.WriteLine("Hello!");
-    }
-}</code></pre>
-            </div>
-
-            <div class="code-content content2">
-                <pre><code>public class Product
-{
-    public int Id { get; set; }
-    public string Name { get; set; }
-}</code></pre>
-            </div>
-
-            <div class="code-content content3">
-                <pre><code>public class ProductRepository
-{
-    public void Add(Product product)
-    {
-        // Add product to database
-    }
-}</code></pre>
-            </div>
+            <div class="code-content content1"><pre><code>@Model.IndexPageModelSource</code></pre></div>
+            <div class="code-content content2"><pre><code>@Model.IndexPageSource</code></pre></div>
+            <div class="code-content content3"><pre><code>@Model.ProductRepositorySource</code></pre></div>
         </div>
     </section>
 </div>
 
 <style>
-    body {
-        background-color: #1f2122;
-        color: #bdb7af;
-        font-family: 'Cascadia Code', sans-serif;
-    }
-
-    .site-header {
-        height: 72px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #000;
-        border-bottom: 1px solid #596363;
-        margin-bottom: 30px;
-    }
-
-    .site-header .home-link {
-        color: #bdb7af;
-        font-family: 'Cascadia Code', sans-serif;
-        font-size: 20px;
-        font-weight: 600;
-        text-decoration: none;
-    }
-
-    .site-header .home-link:hover {
-        color: #fff;
-    }
-
-    .page-container {
-        width: 100%;
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 0 12px;
-        box-sizing: border-box;
-    }
-
-    h2 {
-        color: #bdb7af;
-        font-family: 'Cascadia Code', serif;
-        font-size: 24px;
-        border-bottom: 1px solid #3d4245;
-        margin-bottom: 20px;
-        padding-bottom: 5px;
-    }
-
-    .products-table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    .products-table th,
-    .products-table td {
-        border: 1px solid #596363;
-        padding: 10px 12px;
-    }
-
-    .products-table th:first-child,
-    .products-table td:first-child {
-        text-align: center;
-    }
-
-    .products-table tr:hover {
-        background-color: #3b4848;
-    }
-
-    .export-toolbar {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 8px;
-        margin: 0 0 10px;
-    }
-
-    .export-toolbar form {
-        margin: 0;
-    }
-
-    .icon-button {
-        width: 38px;
-        height: 32px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 5px;
-        background-color: #273030;
-        color: #bdb7af;
-        border: 1px solid #596363;
-        border-radius: 5px;
-        cursor: pointer;
-    }
-
-    .icon-button svg {
-        width: 19px;
-        height: 19px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.6;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
-
-    .icon-button:hover {
-        background-color: #3b4848;
-        color: #fff;
-    }
-
-    .lab-section {
-        margin-top: 40px;
-    }
-
-    .code-viewer {
-        display: grid;
-        grid-template-columns: repeat(3, max-content) 1fr;
-        align-items: end;
-        background-color: #191c1c;
-        border: 1px solid #596363;
-        border-radius: 8px;
-        overflow: hidden;
-    }
-
-    .code-viewer input {
-        display: none;
-    }
-
-    .code-viewer label {
-        display: block;
-        margin: 0 0 -1px 0;
-        padding: 10px 14px;
-        color: #bdb7af;
-        background-color: #273030;
-        border: 1px solid #596363;
-        border-bottom: 0;
-        border-radius: 8px 8px 0 0;
-        cursor: pointer;
-        white-space: nowrap;
-        position: relative;
-    }
-
-    .code-viewer label:hover {
-        background-color: #344040;
-    }
-
-    .code-viewer input:checked + label {
-        color: #e2ded7;
-        background-color: #191c1c;
-        border-bottom: 1px solid #191c1c;
-        z-index: 1;
-    }
-
-    .code-content {
-        display: none;
-        grid-column: 1 / -1;
-        min-width: 0;
-        padding: 20px;
-        background-color: #191c1c;
-        border-top: 1px solid #596363;
-    }
-
-    #file1:checked ~ .content1,
-    #file2:checked ~ .content2,
-    #file3:checked ~ .content3 {
-        display: block;
-    }
-
-    .code-content pre {
-        margin: 0;
-        padding: 0;
-        overflow-x: auto;
-        color: #bdb7af;
-        background: transparent;
-        border: 0;
-        font-family: 'Cascadia Code', monospace;
-        font-size: 14px;
-    }
-
-    .code-content code {
-        font-family: inherit;
-    }
-
-    @@media (max-width: 600px) {
-        .code-viewer {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .code-viewer label {
-            padding: 9px 6px;
-            text-align: center;
-            font-size: 12px;
-        }
+    body { background-color: #1f2122; color: #bdb7af; font-family: 'Cascadia Code', sans-serif; }
+    .page-container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 12px; box-sizing: border-box; }
+    h2 { color: #bdb7af; font-family: 'Cascadia Code', serif; font-size: 24px; border-bottom: 1px solid #3d4245; margin-bottom: 20px; padding-bottom: 5px; }
+    .products-table { width: 100%; border-collapse: collapse; }
+    .products-table th, .products-table td { border: 1px solid #596363; padding: 10px 12px; }
+    .products-table th:first-child, .products-table td:first-child { text-align: center; }
+    .products-table tr:hover { background-color: #3b4848; }
+    .export-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: 0 0 10px; }
+    .export-toolbar form { margin: 0; }
+    .icon-button { width: 38px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 5px; background-color: #273030; color: #bdb7af; border: 1px solid #596363; border-radius: 5px; cursor: pointer; list-style: none; }
+    .icon-button::-webkit-details-marker { display: none; }
+    .icon-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-button:hover { background-color: #3b4848; color: #fff; }
+    .add-product { position: relative; }
+    .add-product-form { position: absolute; top: calc(100% + 10px); right: 0; z-index: 10; display: grid; gap: 7px; width: 260px; padding: 16px; background: #191c1c; border: 1px solid #596363; border-radius: 7px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    .add-product-form h3 { margin: 0 0 5px; font-size: 16px; }
+    .add-product-form label { font-size: 13px; }
+    .add-product-form input { width: 100%; padding: 7px; color: #bdb7af; background: #252a2a; border: 1px solid #596363; border-radius: 4px; }
+    .validation-message { color: #e58b8b; font-size: 12px; }
+    .save-product-button { margin-top: 8px; padding: 8px 10px; color: #bdb7af; background: #273030; border: 1px solid #596363; border-radius: 5px; }
+    .lab-section { margin-top: 40px; }
+    .code-viewer { display: grid; grid-template-columns: repeat(3, max-content) 1fr; align-items: end; background-color: #191c1c; border: 1px solid #596363; border-radius: 8px; overflow: hidden; }
+    .code-viewer input { display: none; }
+    .code-viewer label { display: block; margin: 0 0 -1px 0; padding: 10px 14px; color: #bdb7af; background-color: #273030; border: 1px solid #596363; border-bottom: 0; border-radius: 8px 8px 0 0; cursor: pointer; white-space: nowrap; position: relative; }
+    .code-viewer label:hover { background-color: #344040; }
+    .code-viewer input:checked + label { color: #e2ded7; background-color: #191c1c; border-bottom: 1px solid #191c1c; z-index: 1; }
+    .code-content { display: none; grid-column: 1 / -1; min-width: 0; padding: 20px; background-color: #191c1c; border-top: 1px solid #596363; }
+    #file1:checked ~ .content1, #file2:checked ~ .content2, #file3:checked ~ .content3 { display: block; }
+    .code-content pre { margin: 0; padding: 0; overflow-x: auto; color: #bdb7af; background: transparent; border: 0; font-family: 'Cascadia Code', monospace; font-size: 13px; white-space: pre; }
+    .code-content code { font-family: inherit; }
+    @@media (max-width: 700px) {
+        .code-viewer { grid-template-columns: repeat(3, 1fr); }
+        .code-viewer label { padding: 9px 5px; text-align: center; font-size: 11px; }
     }
 </style>
