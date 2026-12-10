@@ -4,23 +4,30 @@
 }
 <section class="home-page">
     <h1>My Laboratory Works</h1>
-    <p class="home-intro">Welcome to my laboratory works website. Here you can find the tasks, application code, and practical results of my laboratory assignments.</p>
-    <div class="lab-card">
-        <div>
-            <h2>Laboratory Work 1</h2>
-            <p>Working with a SQLite database and exporting table data to Word and Excel.</p>
-        </div>
-        <a class="lab-link" asp-page="/Index">Open laboratory work</a>
+    <p class="home-intro">Welcome to my laboratory works website. Here you can find the tasks, application code, interactive demonstrations, and practical results of my laboratory assignments.</p>
+
+    <h2 class="home-group-title">Laboratory works 1–5</h2>
+    <div class="lab-list">
+        <article class="lab-card"><div><h3>Laboratory Work 1</h3><p>Input validation, function calculation, classes and matrix operations.</p></div><a class="lab-link" asp-page="/Labs/Work" asp-route-id="1">Open laboratory work</a></article>
+        <article class="lab-card"><div><h3>Laboratory Work 2</h3><p>Queue, stack and SortedList container classes.</p></div><a class="lab-link" asp-page="/Labs/Work" asp-route-id="2">Open laboratory work</a></article>
+        <article class="lab-card"><div><h3>Laboratory Work 3</h3><p>Abstract classes, inheritance, virtual methods and interfaces.</p></div><a class="lab-link" asp-page="/Labs/Work" asp-route-id="3">Open laboratory work</a></article>
+        <article class="lab-card"><div><h3>Laboratory Work 4</h3><p>ArrayList and BitArray collections.</p></div><a class="lab-link" asp-page="/Labs/Work" asp-route-id="4">Open laboratory work</a></article>
+        <article class="lab-card"><div><h3>Laboratory Work 5</h3><p>Graphics, random figures, pen and brush settings, and database export.</p></div><a class="lab-link" asp-page="/Labs/Work" asp-route-id="5">Open laboratory work</a></article>
     </div>
+
+    <h2 class="home-group-title">Laboratory works 6–8</h2>
+    <div class="lab-card"><div><h3>Current database and web application</h3><p>Product records, SQLite, Word/Excel export, and the existing web application work.</p></div><a class="lab-link" asp-page="/Index">Open current laboratory page</a></div>
 </section>
 <style>
-    .home-page { width: 100%; max-width: 900px; margin: 50px auto; color: #bdb7af; }
-    .home-page h1 { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #3d4245; font-family: 'Cascadia Code', sans-serif; }
-    .home-intro { max-width: 720px; line-height: 1.8; margin-bottom: 35px; }
-    .lab-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px; background: #191c1c; border: 1px solid #596363; border-radius: 8px; }
-    .lab-card h2 { margin: 0 0 10px; font-size: 19px; }
-    .lab-card p { margin: 0; line-height: 1.6; }
-    .lab-link { flex-shrink: 0; padding: 10px 14px; color: #bdb7af; text-decoration: none; background: #273030; border: 1px solid #596363; border-radius: 5px; }
-    .lab-link:hover { color: #fff; background: #3b4848; }
-    @@media (max-width: 650px) { .lab-card { align-items: flex-start; flex-direction: column; } }
+    .home-page { width:100%; max-width:1000px; margin:40px auto; color:#bdb7af; }
+    .home-page h1 { margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid #3d4245; font-family:'Cascadia Code',sans-serif; }
+    .home-intro { max-width:800px; line-height:1.8; margin-bottom:30px; }
+    .home-group-title { margin:28px 0 14px; padding-bottom:8px; border-bottom:1px solid #3d4245; font-size:21px; }
+    .lab-list { display:grid; gap:14px; }
+    .lab-card { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 22px; background:#191c1c; border:1px solid #596363; border-radius:8px; }
+    .lab-card h3 { margin:0 0 8px; font-size:18px; }
+    .lab-card p { margin:0; line-height:1.6; }
+    .lab-link { flex-shrink:0; padding:10px 14px; color:#bdb7af; text-decoration:none; background:#273030; border:1px solid #596363; border-radius:5px; }
+    .lab-link:hover { color:#fff; background:#3b4848; }
+    @@media(max-width:650px) { .lab-card { align-items:flex-start; flex-direction:column; } }
 </style>
