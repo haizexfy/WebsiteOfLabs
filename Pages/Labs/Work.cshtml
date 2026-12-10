@@ -47,6 +47,62 @@ else if (Model.Id == 5)
 <section class="lab-section"><h2>Task 1. Graphics</h2><p>Create ellipses, rectangles and other figures with random coordinates. Choose pen and brush settings. The drawing area below acts as the form for displaying generated shapes.</p><div class="panel"><div class="fields"><label>Pen <input id="pen" type="color" value="#e7c56a"></label><label>Brush <input id="brush" type="color" value="#557f91"></label><label>Figure <select id="shape"><option value="all">Mixed</option><option value="ellipse">Ellipses</option><option value="rect">Rectangles</option></select></label><button onclick="drawShapes()">Generate figures</button></div><canvas id="drawing" width="820" height="360"></canvas></div></section>
 <section class="lab-section"><h2>Task 2. Database export</h2><p>Variant 1 specifies a Products table with product name, quantity, price and cost, and buttons to write data to Word and Excel. The existing database laboratory page demonstrates the same product-data workflow using SQLite instead of Access.</p><div class="panel"><a class="lab-link" asp-page="/Index">Open the database and Word/Excel export laboratory</a></div></section>
 }
+<section class="lab-section"><h2>Application code — core C# example</h2>
+<p>The following compact example illustrates the central API or algorithm used in this laboratory. The interactive controls above are browser-based demonstrations of the same task.</p>
+@if (Model.Id == 1) { <pre><code>double Z(double x, double y)
+{
+    return Math.Sin(x) + Math.Cos(y) + Math.Sin(2 * x);
+}
+
+int Sum(int x, int y, int z) => x + y + z;</code></pre> }
+else if (Model.Id == 2) { <pre><code>Queue&lt;string&gt; queue = new();
+queue.Enqueue("first");
+string next = queue.Dequeue();
+
+Stack&lt;string&gt; stack = new();
+stack.Push("item");
+string top = stack.Pop();
+
+SortedList&lt;string, int&gt; cities = new();
+cities.Add("City", 100000);</code></pre> }
+else if (Model.Id == 3) { <pre><code>abstract class BaseRecord
+{
+    public abstract void Input();
+    public abstract void Output();
+}
+
+interface IInputOutput
+{
+    void Input();
+    void Output();
+}
+
+interface IOperations : IInputOutput
+{
+    double Sum();
+    double Mult();
+}</code></pre> }
+else if (Model.Id == 4) { <pre><code>ArrayList first = new();
+ArrayList second = new();
+
+first.Add(42);
+second.AddRange(first.GetRange(0, first.Count / 2));
+second.Sort();
+second.Reverse();
+
+BitArray a = new(new[] { true, false, true });
+BitArray b = new(new[] { false, true, true });
+BitArray or = new BitArray(a).Or(b);
+BitArray and = new BitArray(a).And(b);
+BitArray not = new BitArray(a).Not();</code></pre> }
+else if (Model.Id == 5) { <pre><code>using System.Drawing;
+
+using var pen = new Pen(Color.Goldenrod, 2);
+using var brush = new SolidBrush(Color.SteelBlue);
+
+graphics.DrawEllipse(pen, x, y, width, height);
+graphics.FillRectangle(brush, x, y, width, height);</code></pre> }
+</section>
 <section class="lab-section"><h2>Help</h2>
 @if (Model.Id == 1) { <p>Validate input before conversion. Separate input, calculation and output. Matrix row and column sums are computed by traversing the two-dimensional array.</p> }
 else if (Model.Id == 2) { <p>Queue is FIFO, Stack is LIFO, and SortedList stores key/value pairs ordered by key. Check for empty collections before removing or reading an item.</p> }
