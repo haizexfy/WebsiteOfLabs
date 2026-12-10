@@ -1,0 +1,79 @@
+@page "/Labs/{id:int}"
+@model WebsiteOfLabs.Pages.Labs.WorkModel
+@{
+    ViewData["Title"] = Model.LabTitle;
+    ViewData["ShowHomeLink"] = true;
+}
+<div class="lab-page">
+<h1>@Model.LabTitle</h1>
+<p class="intro">Variant 1 — tasks adapted from the laboratory manual.</p>
+
+@if (Model.Id == 1)
+{
+<section class="lab-section"><h2>Task 1. Student records</h2>
+<p>Enter the number of students, then surname, first name, course (integer less than 4) and four-digit group number. Valid entries appear in the table.</p>
+<div class="panel">
+<label>Number of students <input id="student-count" type="number" min="1" max="100" value="3"></label>
+<div class="fields"><input id="last" placeholder="Surname"><input id="first" placeholder="First name"><input id="course" type="number" placeholder="Course"><input id="group" placeholder="Four-digit group"></div>
+<button type="button" onclick="addStudent()">Add student</button><p id="student-status" class="result"></p>
+<table class="result-table"><thead><tr><th>Full name</th><th>Course</th><th>Group</th></tr></thead><tbody id="student-rows"></tbody></table>
+</div></section>
+<section class="lab-section"><h2>Task 2. Function calculator</h2><p>Calculate Z(x,y) = sin(x) + cos(y) + sin(2x), where x and y are real numbers. Trigonometric functions use radians.</p>
+<div class="panel fields"><label>x <input id="fx" type="number" step="any" value="1"></label><label>y <input id="fy" type="number" step="any" value="2"></label><button onclick="calcFunction()">Calculate</button><output id="fresult" class="result"></output></div></section>
+<section class="lab-section"><h2>Task 3. MyClass</h2><p>Class MyClass has integer fields x, y, z. Vvod() reads the values; Sum() returns x + y + z.</p>
+<div class="panel fields"><input id="sx" type="number" placeholder="x"><input id="sy" type="number" placeholder="y"><input id="sz" type="number" placeholder="z"><button onclick="calcSum()">Calculate sum</button><output id="sumresult" class="result"></output></div></section>
+<section class="lab-section"><h2>Task 4. Matrix</h2><p>Generate an n × m matrix of random integers for 1 ≤ n,m less than 100. Show row sums, column sums and the minimum element with its position.</p>
+<div class="panel fields"><label>Rows <input id="mn" type="number" min="1" max="99" value="4"></label><label>Columns <input id="mm" type="number" min="1" max="99" value="5"></label><button onclick="matrixDemo()">Generate and calculate</button><div id="matrixout" class="result"></div></div></section>
+}
+else if (Model.Id == 2)
+{
+<section class="lab-section"><h2>Task 1. Queue of strings</h2><p>Implement the Queue operations for strings. Queue follows FIFO: first in, first out.</p><div class="panel"><div class="fields"><input id="qvalue" placeholder="String"><button onclick="queueAdd()">Enqueue</button><button onclick="queueRemove()">Dequeue</button><button onclick="queuePeek()">Peek</button></div><p id="qout" class="result"></p></div></section>
+<section class="lab-section"><h2>Task 2. Stack of strings</h2><p>Implement the Stack operations for strings. Stack follows LIFO: last in, first out.</p><div class="panel"><div class="fields"><input id="svalue" placeholder="String"><button onclick="stackAdd()">Push</button><button onclick="stackRemove()">Pop</button><button onclick="stackPeek()">Peek</button></div><p id="sout" class="result"></p></div></section>
+<section class="lab-section"><h2>Task 3. SortedList of cities</h2><p>Store city names and population values in a SortedList, ordered by city name.</p><div class="panel"><div class="fields"><input id="city" placeholder="City"><input id="population" type="number" min="0" placeholder="Population"><button onclick="addCity()">Add</button></div><table class="result-table"><tbody id="cities"></tbody></table></div></section>
+}
+else if (Model.Id == 3)
+{
+<section class="lab-section"><h2>Task 1. Abstract class and derived classes</h2><p>Create an abstract base class with input() and output(). The first derived class has private real fields x, y, z initialized to zero. The second has integer fields a, b, c initialized to zero. Create two objects and call the virtual methods.</p><div class="panel"><p>Real-valued object</p><div class="fields"><input id="ix" type="number" step="any" value="0"><input id="iy" type="number" step="any" value="0"><input id="iz" type="number" step="any" value="0"></div><p>Integer object</p><div class="fields"><input id="ia" type="number" value="0"><input id="ib" type="number" value="0"><input id="ic" type="number" value="0"></div><button onclick="inheritanceDemo()">Call input/output</button><pre id="inheritout" class="result"></pre></div></section>
+<section class="lab-section"><h2>Task 2. Second class hierarchy</h2><p>Implement the second hierarchy: one derived type has string name and integer course fields, initialized to “-”; the other has name and number fields initialized to zero as described in the manual.</p><div class="panel fields"><input id="pname" placeholder="Name"><input id="pcourse" type="number" placeholder="Course"><input id="nname" placeholder="Name"><input id="nnumber" type="number" placeholder="Number"><button onclick="hierarchyDemo()">Display objects</button><pre id="hierout" class="result"></pre></div></section>
+<section class="lab-section"><h2>Task 3. Interface inheritance</h2><p>The first interface defines input and output. The second inherits it and adds Sum and Mult. MyClass implements the second interface with private x, y, z fields.</p><div class="panel fields"><input id="vx" type="number" step="any" value="2"><input id="vy" type="number" step="any" value="3"><input id="vz" type="number" step="any" value="4"><button onclick="interfaceDemo()">Run methods</button><pre id="ifaceout" class="result"></pre></div></section>
+}
+else if (Model.Id == 4)
+{
+<section class="lab-section"><h2>Task 1. ArrayList</h2><p>Variant 1: create two integer ArrayLists. Fill the first with random integers in [0,100), copy its first half into the second, sort, display, reverse and display. Insert new elements at positions 1, 3 and 5. Show collection size and convert it to an array.</p><div class="panel fields"><label>Element count <input id="arrcount" type="number" min="2" max="40" value="12"></label><button onclick="arrayDemo()">Run ArrayList demonstration</button><pre id="arrout" class="result"></pre></div></section>
+<section class="lab-section"><h2>Task 2. BitArray</h2><p>Variant 1 arrays: A = True, False, False, True, True, False, True, True. B = True, False, True, False, True, True, False, True. Calculate bitwise OR, AND and inversion of A. Display values as 0 and 1.</p><div class="panel"><button onclick="bitDemo()">Calculate BitArray results</button><pre id="bitout" class="result"></pre></div></section>
+}
+else if (Model.Id == 5)
+{
+<section class="lab-section"><h2>Task 1. Graphics</h2><p>Create ellipses, rectangles and other figures with random coordinates. Choose pen and brush settings. The drawing area below acts as the form for displaying generated shapes.</p><div class="panel"><div class="fields"><label>Pen <input id="pen" type="color" value="#e7c56a"></label><label>Brush <input id="brush" type="color" value="#557f91"></label><label>Figure <select id="shape"><option value="all">Mixed</option><option value="ellipse">Ellipses</option><option value="rect">Rectangles</option></select></label><button onclick="drawShapes()">Generate figures</button></div><canvas id="drawing" width="820" height="360"></canvas></div></section>
+<section class="lab-section"><h2>Task 2. Database export</h2><p>Variant 1 specifies a Products table with product name, quantity, price and cost, and buttons to write data to Word and Excel. The existing database laboratory page demonstrates the same product-data workflow using SQLite instead of Access.</p><div class="panel"><a class="lab-link" asp-page="/Index">Open the database and Word/Excel export laboratory</a></div></section>
+}
+<section class="lab-section"><h2>Help</h2>
+@if (Model.Id == 1) { <p>Validate input before conversion. Separate input, calculation and output. Matrix row and column sums are computed by traversing the two-dimensional array.</p> }
+else if (Model.Id == 2) { <p>Queue is FIFO, Stack is LIFO, and SortedList stores key/value pairs ordered by key. Check for empty collections before removing or reading an item.</p> }
+else if (Model.Id == 3) { <p>Abstract classes cannot be instantiated directly and may require derived classes to override abstract methods. Interfaces define contracts; interface inheritance extends those contracts.</p> }
+else if (Model.Id == 4) { <p>ArrayList is a dynamically sized non-generic collection. BitArray stores Boolean values and supports bitwise OR, AND and NOT. Remember that collection indices are zero-based.</p> }
+else if (Model.Id == 5) { <p>A pen draws outlines; a brush fills shapes. Random coordinates make each drawing different. COM automation can control desktop Excel; the existing web export instead creates .xlsx files on the server.</p> }
+</section>
+</div>
+<style>
+.lab-page{max-width:1100px;margin:30px auto;padding:0 12px;color:#bdb7af}.lab-page h1{font-size:27px;padding-bottom:12px;border-bottom:1px solid #3d4245}.intro{margin:16px 0 28px;color:#a9aaa7}.lab-section{margin:28px 0}.lab-section h2{font-size:20px;padding-bottom:8px;border-bottom:1px solid #3d4245}.lab-section p{line-height:1.7}.panel{padding:18px;background:#191c1c;border:1px solid #596363;border-radius:7px}.fields{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:10px 0}.panel input:not([type=color]),.panel select{padding:8px;color:#bdb7af;background:#252a2a;border:1px solid #596363;border-radius:4px}.panel button,.lab-link{padding:8px 13px;color:#bdb7af;background:#273030;border:1px solid #596363;border-radius:5px;cursor:pointer;text-decoration:none}.panel button:hover,.lab-link:hover{background:#3b4848;color:white}.result{display:block;margin-top:12px;color:#d7d4cb;white-space:pre-wrap}.result-table{width:100%;margin-top:14px;border-collapse:collapse}.result-table th,.result-table td{border:1px solid #596363;padding:7px 10px;text-align:left}pre{overflow:auto;padding:12px;background:#111414;border:1px solid #343b3b}canvas{display:block;width:100%;height:auto;background:#101313;border:1px solid #596363;margin-top:14px}
+@@media(max-width:700px){.lab-page h1{font-size:22px}.fields>*{max-width:100%}}
+</style>
+<script>
+const el=id=>document.getElementById(id), put=(id,v)=>{if(el(id))el(id).textContent=v;};
+let students=[],queue=[],stack=[],cities=new Map();
+function addStudent(){let last=el('last').value.trim(),first=el('first').value.trim(),course=Number(el('course').value),group=el('group').value.trim(),max=Number(el('student-count').value);if(!last||!first||!Number.isInteger(course)||course<1||course>=4||!/^\d{4}$/.test(group)){put('student-status','Enter both names, course 1–3 and a four-digit group.');return;}if(students.length>=max){put('student-status','Student count limit reached.');return;}students.push([last+' '+first,course,group]);el('student-rows').innerHTML=students.map(s=>'<tr><td>'+safe(s[0])+'</td><td>'+s[1]+'</td><td>'+s[2]+'</td></tr>').join('');put('student-status',students.length+' / '+max+' students entered.');}
+function safe(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function calcFunction(){let x=Number(el('fx').value),y=Number(el('fy').value);put('fresult',Number.isFinite(x+y)?'Z = '+(Math.sin(x)+Math.cos(y)+Math.sin(2*x)).toFixed(8):'Enter valid real numbers.');}
+function calcSum(){let a=['sx','sy','sz'].map(id=>Number(el(id).value));put('sumresult',a.every(Number.isInteger)?'Sum = '+a.reduce((x,y)=>x+y,0):'Enter three integers.');}
+function matrixDemo(){let n=Number(el('mn').value),m=Number(el('mm').value);if(!Number.isInteger(n)||!Number.isInteger(m)||n<1||m<1||n>=100||m>=100){put('matrixout','Rows and columns must be from 1 to 99.');return;}let a=Array.from({length:n},()=>Array.from({length:m},()=>Math.floor(Math.random()*100))),min=Infinity,ri=0,ci=0;a.forEach((r,i)=>r.forEach((v,j)=>{if(v<min){min=v;ri=i;ci=j;}}));let rows=a.map(r=>r.reduce((x,y)=>x+y,0)),cols=a[0].map((_,j)=>a.reduce((s,r)=>s+r[j],0));put('matrixout',a.map(r=>r.join('  ')).join('\n')+'\nRow sums: '+rows.join(', ')+'\nColumn sums: '+cols.join(', ')+'\nMinimum: '+min+' at row '+(ri+1)+', column '+(ci+1));}
+function queueAdd(){let v=el('qvalue').value.trim();if(v)queue.push(v);el('qvalue').value='';put('qout','Front → '+queue.join(' | ')+' ← Back');}function queueRemove(){put('qout',queue.length?'Removed '+queue.shift():'Queue is empty.');}function queuePeek(){put('qout',queue.length?'Front: '+queue[0]:'Queue is empty.');}
+function stackAdd(){let v=el('svalue').value.trim();if(v)stack.push(v);el('svalue').value='';put('sout','Bottom → '+stack.join(' | ')+' ← Top');}function stackRemove(){put('sout',stack.length?'Removed '+stack.pop():'Stack is empty.');}function stackPeek(){put('sout',stack.length?'Top: '+stack[stack.length-1]:'Stack is empty.');}
+function addCity(){let n=el('city').value.trim(),p=Number(el('population').value);if(!n||!Number.isInteger(p)||p<0)return;cities.set(n,p);el('cities').innerHTML=Array.from(cities).sort((a,b)=>a[0].localeCompare(b[0])).map(v=>'<tr><td>'+safe(v[0])+'</td><td>'+v[1]+'</td></tr>').join('');}
+function inheritanceDemo(){let r=['ix','iy','iz'].map(id=>Number(el(id).value)),i=['ia','ib','ic'].map(id=>Number(el(id).value));put('inheritout','RealDerived.input/output: '+r.join(', ')+'\nIntegerDerived.input/output: '+i.join(', '));}
+function hierarchyDemo(){put('hierout','Name/course object: '+el('pname').value+' / '+el('pcourse').value+'\nName/number object: '+el('nname').value+' / '+el('nnumber').value);}
+function interfaceDemo(){let a=['vx','vy','vz'].map(id=>Number(el(id).value));put('ifaceout','input/output: '+a.join(', ')+'\nSum(): '+a.reduce((x,y)=>x+y,0)+'\nMult(): '+a.reduce((x,y)=>x*y,1));}
+function arrayDemo(){let n=Number(el('arrcount').value);if(!Number.isInteger(n)||n<2||n>40){put('arrout','Choose 2–40 elements.');return;}let a=Array.from({length:n},()=>Math.floor(Math.random()*100)),b=a.slice(0,Math.floor(n/2)),sorted=b.slice().sort((x,y)=>x-y),rev=sorted.slice().reverse();[1,3,5].forEach((p,i)=>{if(p<=rev.length)rev.splice(p,0,90+i);});put('arrout','First list: '+a.join(', ')+'\nCopied first half: '+b.join(', ')+'\nSorted: '+sorted.join(', ')+'\nReversed: '+sorted.slice().reverse().join(', ')+'\nAfter insertions at indices 1, 3, 5: '+rev.join(', ')+'\nCount: '+rev.length+'; converted array length: '+rev.length);}
+function bitDemo(){let a=[1,0,0,1,1,0,1,1],b=[1,0,1,0,1,1,0,1];put('bitout','A:   '+a.join(' ')+'\nB:   '+b.join(' ')+'\nOR:  '+a.map((v,i)=>v|b[i]).join(' ')+'\nAND: '+a.map((v,i)=>v&b[i]).join(' ')+'\nNOT A: '+a.map(v=>1-v).join(' '));}
+function drawShapes(){let c=el('drawing'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let pen=el('pen').value,brush=el('brush').value,type=el('shape').value;for(let i=0;i<18;i++){let x=15+Math.random()*740,y=15+Math.random()*270,w=25+Math.random()*100,h=20+Math.random()*70,s=type==='all'?(i%2?'ellipse':'rect'):type;ctx.strokeStyle=pen;ctx.fillStyle=brush;ctx.lineWidth=2;if(s==='ellipse'){ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.fill();ctx.stroke();}else{ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h);}}}
+</script>
