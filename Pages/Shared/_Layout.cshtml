@@ -10,9 +10,12 @@
     <link rel="stylesheet" href="~/WebsiteOfLabs.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header class="site-header">
-        <a class="home-link" asp-area="" asp-page="/Home">Home</a>
-    </header>
+    @if (ViewData["ShowHomeLink"] as bool? == true)
+    {
+        <header class="site-header">
+            <a class="home-link" asp-area="" asp-page="/Home">Home</a>
+        </header>
+    }
 
     <div class="container">
         <main role="main" class="pb-3">
